@@ -1,0 +1,10 @@
+**
+!bridge/
+!bridge/package*.json
+!bridge/*.mjs
+!dashboard/
+!dashboard/package*.json
+!dashboard/NutritionSummary.jsx
+!dashboard/nutrition.css
+!dashboard/NutritionCard.jsx
+!dashboard/buildCard.mjs

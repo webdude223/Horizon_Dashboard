@@ -1,0 +1,208 @@
+section.nutrition {
+  --fruit: #c84529;
+  --sub: #62505a;
+  background:
+    radial-gradient(ellipse at 5% 42%, #ffdfbd77, transparent 65%),
+    linear-gradient(135deg, #fff4eb, #fffafe);
+  color: #352032;
+  --muted: var(--sub);
+  justify-content: flex-start;
+  gap: clamp(10px, 4cqh, 22px);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: clamp(16px, 5cqw, 26px);
+}
+.face .nutrition {
+  padding-bottom: 36px;
+}
+.Noir .nutrition {
+  --fruit: #ff9a76;
+  --sub: #f1d8de;
+  background: linear-gradient(130deg, #442c31, #292138);
+  color: #fff6f0;
+}
+.nutrition header {
+  flex: none;
+}
+.nutrition header svg {
+  color: var(--fruit);
+}
+.nutriOverview {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 6%;
+  align-items: center;
+  flex: 1 0 auto;
+}
+.calRing {
+  width: min(100%, 50cqh, 205px);
+  aspect-ratio: 1;
+  position: relative;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  line-height: 1.3;
+  container-type: inline-size;
+}
+.calRing .arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: color-mix(in srgb, var(--meter) 15%, transparent);
+  stroke-width: 8;
+}
+.calRing .arc circle + circle {
+  stroke: var(--meter);
+  transition: stroke-dasharray 0.45s ease-out;
+}
+.calRing > svg:not(.arc) {
+  color: var(--meter);
+  width: 14cqw;
+  height: 14cqw;
+}
+.calRing strong {
+  font-size: clamp(19px, 20cqw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.calRing span {
+  font-size: clamp(10px, 8cqw, 15px);
+  color: var(--sub);
+}
+.calRing b {
+  margin-top: 3cqw;
+  color: var(--fruit);
+  font-size: clamp(10px, 10cqw, 18px);
+}
+.macroList {
+  display: grid;
+  gap: clamp(7px, 2.6cqh, 16px);
+  min-width: 0;
+}
+.macro {
+  display: grid;
+  gap: 3px;
+  font-size: clamp(12px, 3.3cqw, 16px);
+}
+.macro > div:first-child {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.macro svg {
+  color: var(--meter);
+}
+.macro small {
+  margin-left: auto;
+  font-size: 0.85em;
+}
+.macroTrack {
+  background: color-mix(in srgb, var(--meter) 18%, transparent);
+  height: 6px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.macroTrack i {
+  display: block;
+  height: 100%;
+  background: var(--meter);
+  border-radius: inherit;
+  transition: width 0.45s ease-out;
+}
+.macro span {
+  font-size: 0.86em;
+  color: var(--sub);
+}
+.latestMeal {
+  flex: none;
+  background: color-mix(in srgb, var(--meter, #f57e4c) 12%, transparent);
+  border-radius: 14px;
+  padding: 9px 13px;
+  display: grid;
+  gap: 3px;
+  font-size: clamp(12px, 3cqw, 15px);
+  overflow-wrap: anywhere;
+}
+.latestMeal span {
+  color: var(--fruit);
+  font-weight: 750;
+}
+.expandedWidget .nutrition {
+  display: block;
+}
+.expandedWidget .nutriOverview {
+  margin: 18px auto;
+  max-width: 670px;
+}
+.dayLog .logTools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.dayLog button {
+  display: inline-flex;
+  padding: 8px 11px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.dayLog button:disabled {
+  opacity: 0.4;
+}
+.dayLog button:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.logTools button:last-child {
+  margin-left: auto;
+}
+.dayLog .mealRow {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.mealForm > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 10px;
+}
+.mealForm input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font: inherit;
+  border-radius: 10px;
+  margin: 6px 0 12px;
+}
+@container (width<360px) {
+  .nutriOverview {
+    grid-template-columns: 39% 1fr;
+    gap: 4%;
+  }
+  .macro svg {
+    display: none;
+  }
+  .nutrition header {
+    font-size: 16px;
+  }
+}
+@container (width>580px) {
+  .macroList {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .nutriOverview {
+    grid-template-columns: 32% 1fr;
+    gap: 5%;
+  }
+}

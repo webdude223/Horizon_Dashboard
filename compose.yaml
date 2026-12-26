@@ -1,0 +1,28 @@
+services:
+  briefing:
+    build:
+      context: .
+      dockerfile: bridge/Dockerfile
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - briefing-data:/data
+      - social-vault:/vault
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [briefing]
+  dashboard:
+    image: node:22-alpine
+    working_dir: /dashboard
+    command: sh -c "npm ci && npm exec vite -- --host 0.0.0.0 --strictPort"
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./dashboard:/dashboard
+      - /dashboard/node_modules
+volumes:
+  briefing-data:
+  social-vault:
+networks:
+  briefing:

@@ -1,0 +1,194 @@
+/* Each sheet is a sibling so the reader keeps its scroll position while tucked away. */
+.message.presentation:has(.mailDeck) {
+  --page-size: clamp(18px, 1.38vw, 22px);
+  --mail-scale: var(--display-scale, 1);
+  --peek: clamp(10px, 3vw, 60px);
+  --slide: 430ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  width: min(92vw, calc(940px * var(--mail-scale)));
+  height: min(87dvh, calc(840px * var(--mail-scale)));
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-screen="tv"] .message.presentation:has(.mailDeck) {
+  --page-size: clamp(22px, 1.65vw, 48px);
+  width: min(91vw, calc(70vw * var(--mail-scale)));
+  height: 88dvh;
+}
+.message.presentation:has(.mailDeck) > article {
+  height: 100%;
+  padding: 0;
+}
+.mailDeck.reply {
+  --muted: #685f73;
+  font-size: max(16px, calc(var(--page-size) * var(--mail-scale)));
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  position: relative;
+}
+.mailSheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff9ef;
+  box-shadow: 0 18px 70px #22162e47;
+  transition:
+    transform var(--slide),
+    filter var(--slide);
+  --pad: clamp(18px, 3vw, 54px);
+}
+.mailReader {
+  transform-origin: right center;
+}
+.mailDeck[data-compose="true"] .mailReader {
+  transform: translateX(calc(-50vw - 50% + var(--peek))) scale(0.94);
+  filter: brightness(0.86);
+}
+.mailComposer {
+  background: #fffdf8;
+  transform: translateX(calc(50vw + 50% + 90px));
+  visibility: hidden;
+  transition:
+    transform var(--slide),
+    visibility 0s 430ms;
+}
+.mailDeck[data-compose="true"] .mailComposer {
+  visibility: visible;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+.mailDeck .mailScroll {
+  flex: 1;
+  overflow: auto;
+  padding: var(--pad);
+  overscroll-behavior: contain;
+}
+.mailDeck .mailHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding-right: 42px;
+}
+.mailDeck .mailHeading > div {
+  min-width: 0;
+}
+.mailDeck .mailAvatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ebd7f9;
+  width: 2.25em;
+  height: 2.25em;
+  font-weight: 800;
+}
+.mailDeck small {
+  font-size: 0.79em;
+  display: block;
+}
+.mailDeck h2 {
+  font-size: 1.44em;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: 0.9em 0;
+}
+.mailDeck .mailSummary {
+  font-size: 0.86em;
+  line-height: 1.45;
+  border-radius: 0 12px 12px 0;
+}
+.mailDeck.reply p {
+  max-height: none;
+  overflow: visible;
+}
+.mailDeck.reply .mailBody {
+  margin-bottom: 0;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.mailDeck .mailComposeHead {
+  padding: calc(var(--pad) * 0.62) var(--pad);
+  padding-right: max(60px, var(--pad));
+  border-bottom: 1px solid #342a451c;
+  max-height: 32%;
+  overflow: auto;
+}
+.mailDeck .mailComposeHead strong {
+  display: block;
+  margin: 0.45em 0 0.15em;
+}
+.mailDeck button {
+  font-size: max(15px, 0.84em);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.72em 1.18em;
+}
+.mailDeck button svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.mailDeck .backToMail {
+  padding: 0.25em 0;
+  color: var(--muted);
+  background: none;
+}
+.mailDeck .backToMail:hover {
+  color: #282239;
+}
+.mailDeck.reply textarea {
+  flex: 1;
+  resize: none;
+  color: inherit;
+  background: transparent;
+  padding: calc(var(--pad) * 0.8) var(--pad);
+  min-height: 0;
+  line-height: 1.55;
+  font-size: 1.08em;
+  font-weight: 500;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  margin: 0;
+  caret-color: #6d3d9b;
+}
+.mailDeck.reply textarea:focus-visible {
+  box-shadow: inset 3px 0 #8054aa;
+}
+.mailDeck .mailFooter {
+  border-top: 1px solid #342a451c;
+  padding: clamp(12px, 1.2vw, 22px) var(--pad);
+  max-height: 42%;
+  overflow: auto;
+}
+.mailDeck .replyActions {
+  justify-content: flex-end;
+  margin: 0;
+}
+.mailDeck .replyActions .secondary {
+  background: #3124450e;
+  color: inherit;
+}
+.mailDeck .replyActions button:hover:not(:disabled) {
+  background: #573c73;
+  color: white;
+}
+.mailDeck .replyActions > small {
+  margin-right: auto;
+  flex: 1 1 12em;
+}
+.mailDeck .mailFooter > small {
+  margin-bottom: 0.55em;
+}
+html[data-screen="tv"] .mailDeck .copyMail {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mailDeck .mailSheet {
+    transition: none;
+  }
+}

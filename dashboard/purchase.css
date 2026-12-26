@@ -1,0 +1,238 @@
+dialog.checkout {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 39em);
+  max-height: 92dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 1.6em;
+  border: 0;
+  border-radius: 1.6em;
+  background: linear-gradient(155deg, #e1f7ee, white 30%);
+  color: #143636;
+  font: 500 calc(16px * var(--display-scale, 1))/1.4 system-ui;
+  box-shadow: 0 30px 100px #021b2e50;
+  overflow-wrap: anywhere;
+  animation: cartIn 0.28s ease-out;
+}
+.checkout::backdrop {
+  background: #071c2e90;
+  backdrop-filter: blur(7px);
+}
+.checkout :is(header, footer, article, nav) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  margin: 0;
+}
+.checkout header {
+  font-size: 0.9em;
+}
+.checkout header b {
+  padding: 0.35em 0.85em;
+  background: #173145;
+  color: #fff;
+  border-radius: 2em;
+  border-bottom: 3px solid #ffa322;
+}
+.checkout header .Walmart {
+  background: #175ac2;
+  border-color: #ffd54a;
+}
+.checkout h2 {
+  font-size: 1.7em;
+  letter-spacing: -0.04em;
+  margin: 0.45em 0;
+}
+.checkout article {
+  border-top: 1px solid #d6e3df;
+  padding: 0.8em 0;
+}
+.checkout article > div:nth-child(2) {
+  flex: 1;
+}
+.checkout a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 750;
+}
+.checkout small {
+  display: block;
+  color: #506768;
+  font-size: 0.86em;
+  margin: 0.23em 0;
+}
+.checkoutImage {
+  display: grid;
+  place-items: center;
+  width: 5.3em;
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 0.9em;
+  text-align: center;
+}
+.checkoutImage span:not(.sponge) {
+  font-size: 0.72em;
+}
+.checkoutImage img {
+  width: 100%;
+  height: 5.3em;
+  object-fit: contain;
+}
+.sponge {
+  width: 78%;
+  height: 47%;
+  border-radius: 18%;
+  transform: rotate(-18deg) skew(12deg);
+  background:
+    radial-gradient(#daa02a 16%, transparent 19%) 0 0/7px 7px,
+    #ffdc67;
+  box-shadow:
+    0 6px #eeb53a,
+    0 12px #117468,
+    0 18px 14px #14363630;
+}
+.checkout section {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7em;
+  background: #edf6f4;
+  padding: 1em;
+  border-radius: 1em;
+}
+.checkout section svg {
+  width: 1.2em;
+  color: #09765e;
+}
+.checkout p {
+  white-space: pre-line;
+  margin: 0.6em 0;
+}
+.checkout section p {
+  margin: 0;
+}
+.checkout footer {
+  padding: 0.6em 0;
+  font-size: 1.22em;
+}
+.checkout footer b {
+  font-size: 1.25em;
+}
+.checkout nav {
+  margin-top: 1em;
+  flex-wrap: wrap;
+}
+.checkout button {
+  font: inherit;
+  font-weight: 650;
+  border: none;
+  background: #eaf1ee;
+  color: inherit;
+  border-radius: 0.85em;
+  padding: 0.9em 1.1em;
+  cursor: pointer;
+}
+.checkout button.buy {
+  flex: 1;
+  background: #076753;
+  color: white;
+}
+.checkout button:hover {
+  filter: brightness(0.94);
+}
+.checkout button:disabled {
+  opacity: 0.55;
+}
+.checkoutStatus {
+  text-align: center;
+  padding: 2em 0;
+}
+.checkoutStatus > div {
+  position: relative;
+  width: 6em;
+  height: 6em;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  border-radius: 50%;
+  background: #cbf6e3;
+  color: #08745b;
+}
+.checkoutStatus svg {
+  width: 3em;
+  height: 3em;
+}
+.checkoutStatus .issue,
+.checkout [role="alert"] {
+  background: #ffefe6;
+  color: #ae4420;
+}
+.checkoutStatus button {
+  margin-top: 1em;
+}
+.rolling {
+  animation: cartRoll 1s ease-in-out infinite alternate;
+}
+.thumb,
+.celebrate header b {
+  animation: cartPop 0.6s ease-out both;
+}
+.thumb svg + svg {
+  position: absolute;
+  top: -0.4em;
+  right: -0.7em;
+  color: #edac25;
+  animation: cartPop 0.85s infinite alternate;
+}
+dialog.checkout.celebrate {
+  animation: cartOut 0.46s 3.3s both;
+}
+@keyframes cartRoll {
+  from {
+    transform: translateX(-45%) rotate(-7deg);
+  }
+  to {
+    transform: translateX(45%) rotate(6deg);
+  }
+}
+@keyframes cartPop {
+  0% {
+    transform: scale(0.5) rotate(-22deg);
+  }
+  70% {
+    transform: scale(1.15) rotate(9deg);
+  }
+}
+@keyframes cartIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+}
+@keyframes cartOut {
+  to {
+    opacity: 0;
+    transform: translateY(-13vh) scale(0.75) rotate(5deg);
+  }
+}
+@media (max-width: 540px) {
+  dialog.checkout {
+    padding: 1em;
+    font-size: 15px;
+  }
+  .checkoutImage {
+    width: 3.8em;
+  }
+  .checkout nav button {
+    width: 100%;
+    flex: auto !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.checkout,
+  .checkout * {
+    animation: none !important;
+  }
+}

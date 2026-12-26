@@ -1,0 +1,207 @@
+.homeFlow {
+  display: flex;
+  flex-direction: column;
+}
+.homeFlow > .grid-stack {
+  width: 100%;
+}
+.briefing {
+  background: var(--card);
+  border-radius: 24px;
+  margin: 10px;
+  padding: 22px 26px;
+  overflow-wrap: anywhere;
+}
+.briefing[data-position="bottom"] {
+  order: 1;
+}
+.briefing[data-priority="important"] {
+  border-left: 6px solid var(--accent);
+}
+.briefing h2 {
+  font-size: 21px;
+  margin: 16px 0 8px;
+}
+.briefing p,
+.briefing ul {
+  line-height: 1.6;
+  margin: 8px 0 12px;
+  padding-inline-start: 0;
+}
+.briefing ul {
+  padding-left: 20px;
+}
+.briefBar,
+.briefActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.briefBar {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.briefBar strong {
+  font-size: 17px;
+}
+.briefBar button,
+.briefBar label {
+  margin-left: auto;
+}
+.briefing button,
+.briefBar label {
+  display: inline-flex;
+  background: var(--line);
+  color: var(--ink);
+  padding: 9px 14px;
+  border-radius: 24px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.briefBar input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.briefBar label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.briefing button:hover,
+.briefBar label:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+.briefPanel {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.briefPanel textarea {
+  width: 100%;
+  height: 220px;
+  resize: vertical;
+  margin: 14px 0;
+  padding: 14px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+}
+.briefPanel details {
+  margin-top: 14px;
+}
+.briefPanel summary {
+  cursor: pointer;
+}
+.briefPanel small {
+  margin-top: 8px;
+}
+.briefing button:disabled {
+  opacity: 0.55;
+}
+.valSettings {
+  margin: 20px 0;
+}
+.keyForm,
+.accessRow,
+.accessRow label,
+.keyForm label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.keyForm {
+  margin-top: 16px;
+}
+.valSettings input[type="password"] {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 12px;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--muted);
+  flex: 1 1 210px;
+}
+.keyForm label {
+  border-radius: 24px;
+  background: var(--line);
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.keyForm input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.keyForm label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.keyForm button,
+.accessRow button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+}
+.accessGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.accessGroups fieldset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.accessGroups legend {
+  font-weight: 800;
+  padding-inline: 6px;
+}
+.accessRow {
+  justify-content: space-between;
+  padding: 6px 0;
+}
+.accessRow label {
+  flex: 1;
+  cursor: pointer;
+  flex-wrap: nowrap;
+  min-width: 90px;
+}
+.accessRow input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.valSettings details {
+  margin: 16px 0;
+}
+.valSettings summary {
+  cursor: pointer;
+}
+.valSettings details small {
+  margin-top: 10px;
+}
+.agentKey label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.briefPanel .briefActions {
+  margin-top: 15px;
+}
+@media (max-width: 520px) {
+  .valSettings {
+    padding: 18px 14px;
+  }
+  .accessRow button {
+    padding: 8px;
+  }
+}

@@ -1,0 +1,472 @@
+.grid-stack-item-content {
+  perspective: 1400px;
+}
+.rotor,
+.face,
+.reverse {
+  width: 100%;
+  height: 100%;
+}
+.rotor {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 0.72, 0.35, 1);
+}
+.rotor[data-flip="true"],
+.reverse {
+  transform: rotateY(180deg);
+}
+.face,
+.reverse {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.face {
+  transform: rotateY(0deg);
+}
+.reverse {
+  background: var(--card);
+}
+.cardBack,
+.daily {
+  height: 100%;
+  padding: clamp(18px, 5cqw, 30px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.cardBack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 36px;
+}
+.cardBack > div,
+.cardBack label,
+.task,
+.wear,
+.legs,
+.sale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cardBack > div,
+.cardBack label {
+  justify-content: space-between;
+}
+.cardBack > div {
+  font-size: 18px;
+}
+.cardBack label {
+  font-size: 14px;
+  min-height: 32px;
+}
+.cardBack a {
+  font-size: 13px;
+  color: var(--accent);
+}
+.cardBack input,
+.cardBack select {
+  font: inherit;
+  max-width: 48%;
+  background: var(--card);
+  color: inherit;
+  border: 1px solid var(--muted);
+  padding: 5px;
+  border-radius: 7px;
+}
+.cardBack button {
+  padding: 8px;
+}
+.cardBack .saveWidget {
+  align-self: start;
+  color: var(--card);
+  background: var(--ink);
+  padding: 9px 16px;
+  margin-top: auto;
+}
+.cardBack input[type="checkbox"],
+.task input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}
+.daily {
+  justify-content: start;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.daily header {
+  flex: none;
+}
+.daily header svg {
+  flex: none;
+}
+.daily .rows {
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: 1;
+}
+.Pop .mail {
+  background: #ffd7c4;
+}
+.Pop .ride {
+  background: #bde4fc;
+}
+.Pop .tasks {
+  background: #e2eeb1;
+}
+.Pop .daily header > svg {
+  color: inherit;
+}
+.mailRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(66px, 28%) 1fr 18px;
+  padding: 11px 0;
+  text-align: left;
+  border-radius: 0;
+}
+.mailRow span,
+.mailRow strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mailRow span {
+  color: var(--muted);
+  font-weight: 600;
+}
+.mailRow svg[aria-label] {
+  color: #c44837;
+}
+.stamp {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 30px;
+  aspect-ratio: 1;
+  color: #302136;
+}
+.shade0 {
+  background: #c9b6ff;
+}
+.shade1 {
+  background: #ffeb9f;
+}
+.shade2 {
+  background: #93dcbc;
+}
+.shade3 {
+  background: #ffa998;
+}
+.mailRow + .mailRow,
+.task + .task {
+  border-top: 1px solid var(--line);
+}
+.message {
+  max-width: min(90vw, 560px);
+  width: 100%;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  background: #fff9ef;
+  color: #282239;
+  box-shadow: 0 12px 70px #25153140;
+}
+.message article {
+  padding: 30px;
+  overflow-wrap: anywhere;
+}
+.message p {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-weight: 500;
+}
+.message button {
+  float: right;
+}
+.message::backdrop {
+  background: #22162e66;
+}
+.legs {
+  align-items: stretch;
+  gap: 14px;
+}
+.legs > div {
+  background: #ffffff40;
+  padding: 16px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 22px;
+}
+.legs strong {
+  font-size: min(8cqw, 38px);
+  letter-spacing: -1px;
+}
+.legs b {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.legs svg {
+  width: 17px;
+}
+.wear {
+  align-items: start;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.wear svg {
+  flex: none;
+}
+.wear p {
+  margin: 4px 0;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.task {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.task input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.task small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.tasks progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--gain);
+  flex: none;
+}
+@keyframes turn {
+  from {
+    opacity: 0.25;
+    transform: translateX(10px) rotateY(-12deg);
+  }
+}
+@container (width<380px) {
+  .daily {
+    padding: 20px 16px;
+    gap: 10px;
+  }
+  .daily header {
+    font-size: 16px;
+  }
+  .daily header small {
+    font-size: 11px;
+  }
+  .mailRow {
+    font-size: 13px;
+    padding-block: 10px;
+  }
+  .legs > div {
+    padding: 10px;
+  }
+  .cardBack label {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotor {
+    transition: none;
+  }
+  .sale {
+    animation: none;
+  }
+}
+
+.face .valFresh {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  left: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e4384c;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 2px 6px #28254555;
+  cursor: help;
+}
+.face .valFresh[data-fresh="true"] {
+  background: #08af6a;
+}
+.face .mail {
+  --tint: #a9afff;
+}
+.face .tasks {
+  --tint: #54d3ab;
+}
+.face .ride {
+  --tint: #63c9ff;
+}
+.face .market {
+  --tint: #61e7c6;
+}
+:is(.Vista, .Noir) .face :is(.mail, .tasks, .ride, .market) {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tint) 20%, var(--card)),
+    var(--card) 78%
+  );
+}
+.showPicks {
+  padding: 5px 9px;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 12px;
+}
+section.weather {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  --muted: #fff;
+  --line: #ffffff59;
+  text-shadow: 0 1px 6px #00173888;
+}
+section.weather::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #05173091, transparent 40%, #071933c9 85%),
+    linear-gradient(90deg, #06214677, transparent 85%),
+    url("./weather-scenes.png") var(--scene) / 300% 300% no-repeat;
+}
+section.weather header svg,
+section.weather .hours svg {
+  color: #fff;
+}
+section.weather .hours .lucide-sun {
+  color: #ffdf81;
+}
+.face section.weather {
+  padding-bottom: 40px;
+}
+section.weather .conditions {
+  font-weight: 750;
+  font-size: clamp(15px, 4.5cqw, 25px);
+}
+section.weather .conditions strong {
+  font-size: min(19cqw, 24cqh);
+}
+.face .weather .dataSource {
+  position: absolute;
+  left: 36px;
+  bottom: 14px;
+  right: 56px;
+  flex-wrap: wrap;
+}
+section.daily.books {
+  background: linear-gradient(120deg, #ffb83e, #ff9615 60%, #ff7a15);
+  color: #321905;
+  --muted: #512703;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.books header svg {
+  color: inherit;
+}
+.books .sale {
+  flex: 1;
+  min-height: 0;
+  gap: 6%;
+  container-type: size;
+  justify-content: center;
+  animation: turn 0.35s ease-out;
+}
+.album {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  flex: none;
+  border-radius: 4%;
+  background: #42261a;
+  color: #ffcd7e;
+  box-shadow: 0 9px 19px #57260045;
+}
+.album img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.sale .album {
+  width: min(48cqw, 93cqh);
+}
+.offer {
+  display: grid;
+  gap: clamp(2px, 3cqh, 9px);
+  justify-items: start;
+  width: 46%;
+  max-height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.offer strong {
+  font-size: clamp(21px, min(10cqw, 26cqh), 64px);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.offer em {
+  background: #351c0c;
+  color: #fff4dc;
+  font-size: clamp(11px, 3.4cqw, 15px);
+  font-weight: 800;
+  font-style: normal;
+  padding: 4px 10px;
+  border-radius: 30px;
+}
+.offer b {
+  font-size: clamp(14px, 4.6cqw, 24px);
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.slideDots {
+  display: flex;
+  flex: none;
+  max-width: calc(100% - 68px);
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.slideDots button {
+  padding: 0;
+  height: 26px;
+  width: 20px;
+  justify-content: center;
+}
+.slideDots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.33;
+}
+.slideDots button:is(:hover, [aria-pressed="true"])::before {
+  opacity: 1;
+  transform: scale(1.25);
+}
+.face .daily.tasks:has(.slideDots) {
+  padding-bottom: 10px;
+  gap: 10px;
+}

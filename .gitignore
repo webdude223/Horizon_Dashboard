@@ -1,0 +1,8 @@
+__pycache__/
+*.sqlite3*
+.DS_Store
+.env
+dashboard/node_modules/
+dashboard/dist/
+bridge/node_modules/
+.horizon-private/

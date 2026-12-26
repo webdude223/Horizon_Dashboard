@@ -1,0 +1,220 @@
+.configTabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.configTabs button {
+  border-radius: 0;
+  padding: 13px 17px;
+  white-space: nowrap;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.configTabs button[aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.configTabs button:hover {
+  color: var(--accent);
+}
+.configTabs svg,
+.integration summary svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.configPanel[hidden] {
+  display: none;
+}
+.integration {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 0;
+}
+.integration summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+  flex-wrap: wrap;
+  padding: 5px 0;
+}
+.integration summary:after {
+  content: "+";
+  font-size: 19px;
+}
+.integration[open] summary:after {
+  content: "−";
+}
+.integration summary small {
+  margin: 0 0 0 auto !important;
+}
+.integration li,
+.integration p,
+.integration .connectionBox {
+  line-height: 1.6;
+  max-width: 90ch;
+  font-size: 14px;
+}
+.integration li {
+  margin-bottom: 10px;
+}
+.integration ol {
+  padding-left: 22px;
+}
+.integration .connectionBox,
+.integration textarea,
+.integration input:not([type="checkbox"]) {
+  background: color-mix(in srgb, var(--accent) 5%, var(--card));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: inherit;
+  width: 100%;
+  padding: 12px;
+  margin-block: 6px 12px;
+  font: inherit;
+}
+.integration .connectionBox {
+  padding: 15px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.integration textarea {
+  resize: vertical;
+  min-height: 310px;
+  line-height: 1.6;
+  font-size: 15px;
+}
+.integration fieldset {
+  border: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.integration .secretFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 6px 16px;
+}
+.integration label {
+  font-size: 14px;
+  display: block;
+}
+.integration .briefActions {
+  margin-bottom: 14px;
+  gap: 14px;
+}
+.integration input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 6px;
+}
+.integration .primaryAction {
+  background: var(--ink);
+  color: var(--card);
+}
+.integration button {
+  margin-right: 6px;
+}
+.integration a {
+  color: var(--accent);
+}
+.integration [role="alert"] {
+  color: var(--accent);
+  font-weight: 800;
+}
+@container (width<700px) {
+  .configTabs button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .configTabs svg {
+    display: none;
+  }
+  .configuration .settingsCards {
+    grid-template-columns: 1fr;
+  }
+}
+.stage {
+  container-type: inline-size;
+}
+.widgetManuals.integration {
+  border: 0;
+  padding: 0;
+}
+.manualLayout {
+  display: grid;
+  grid-template-columns: minmax(200px, 26%) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.manualList {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.manualList button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  border-radius: 0;
+  padding: 12px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+.manualList button + button {
+  border-top: 1px solid var(--line);
+}
+.manualList button:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.manualList button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+}
+.manualEditor h3,
+.widgetManuals h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+.manualEditor h3 small {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+.manualEditor textarea {
+  min-height: clamp(320px, 51vh, 650px);
+  box-sizing: border-box;
+}
+.manualEditor .briefActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.manualEditor button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+@container (width<690px) {
+  .manualLayout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .manualList {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    max-height: 180px;
+    overflow: auto;
+  }
+  .manualList button {
+    padding: 10px;
+    font-size: 13px;
+  }
+}

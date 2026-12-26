@@ -1,0 +1,559 @@
+.stage .workspace {
+  padding-inline: clamp(6px, 2vw, 40px);
+  padding-bottom: 110px;
+}
+.face section {
+  padding-bottom: 50px;
+}
+.face .books {
+  padding-bottom: 14px;
+}
+.face .weather .hours {
+  padding-top: 8px;
+}
+.face .weather .conditions {
+  min-height: 0;
+}
+.face .market .axis {
+  margin-top: 2px;
+}
+.face .daily {
+  padding-bottom: 34px;
+}
+.agent sup {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 12px;
+  background: var(--menu-panel);
+}
+.topbar .agent i {
+  top: auto;
+  bottom: 4px;
+  right: 3px;
+}
+.agent.wiggle svg {
+  animation: nod 0.7s ease-in-out infinite alternate;
+}
+@keyframes nod {
+  from {
+    transform: rotate(-12deg) translateY(-2px);
+  }
+  to {
+    transform: rotate(12deg) translateY(1px);
+  }
+}
+.viewOptions label,
+.viewOptions summary,
+.systemSettings label,
+.systemSettings summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px;
+}
+.viewOptions summary,
+.systemSettings summary {
+  font-size: 16px;
+  font-weight: 800;
+  justify-content: space-between;
+}
+.viewOptions summary:after,
+.systemSettings summary:after {
+  content: "+";
+}
+.viewOptions details[open] summary:after,
+.systemSettings details[open] summary:after {
+  content: "−";
+}
+.viewOptions > strong {
+  display: block;
+  margin: 0 8px 10px;
+  overflow-wrap: anywhere;
+}
+.viewOptions details {
+  border-top: 1px solid var(--menu-line);
+  padding-block: 6px;
+}
+.viewOptions label:hover {
+  background: var(--menu-hover);
+}
+.viewOptions select,
+.systemSettings input,
+.systemSettings select,
+.contact button,
+.systemSettings button {
+  border: 1px solid #92685055;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  padding: 9px;
+  max-width: 100%;
+  border-radius: 12px;
+}
+.viewOptions select {
+  border-color: var(--menu-line);
+  margin-left: auto;
+  background: var(--menu-field);
+  color: var(--menu-ink);
+}
+.viewOptions input,
+.systemSettings input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+}
+.viewOptions input {
+  accent-color: var(--menu-accent);
+}
+.systemSettings details {
+  background: var(--card);
+  margin: 16px 0;
+  padding: 12px 20px;
+  border-radius: 22px;
+}
+.systemSettings label,
+.systemSettings form,
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.systemSettings label {
+  justify-content: space-between;
+}
+.systemSettings form,
+.contact {
+  padding: 10px;
+}
+.contact span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.contact button[aria-pressed="true"] {
+  background: #fff0bc;
+  color: #412619;
+}
+.systemSettings input[type="file"] {
+  width: min(100%, 320px);
+}
+.systemSettings input:not([type]) {
+  min-width: min(100%, 260px);
+}
+.systemSettings small {
+  margin: 10px;
+}
+.feed .sort {
+  display: flex;
+  gap: 4px;
+}
+.sort button {
+  text-transform: capitalize;
+  padding: 6px 12px;
+}
+.sort button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+}
+.feedItem {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+  grid-template-columns: 1fr auto;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.feedItem span {
+  grid-column: 1/-1;
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+.feedItem .short {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.feedItem small {
+  font-size: 11px;
+}
+.Pop .social {
+  background: #ffe59c;
+}
+.Pop .messages {
+  background: #cec8ff;
+}
+.daily.nightCard {
+  background:
+    radial-gradient(ellipse at 88% 12%, #61568b, transparent 55%), #27213f;
+  color: white;
+  justify-content: space-between;
+}
+.nightCard small,
+.nightCard header svg {
+  color: #dfd2ff;
+}
+.nightCard strong {
+  font-size: clamp(28px, 11cqw, 64px);
+  letter-spacing: -0.05em;
+}
+.expandWidget {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  z-index: 2;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px #18162422;
+  padding: 8px;
+  opacity: 0.78;
+}
+.expandWidget:hover,
+.expandWidget:focus {
+  opacity: 1;
+  background: var(--ink);
+  color: var(--card);
+}
+.grid-stack-item:has(.tools) > .expandWidget {
+  display: none;
+}
+.message.presentation {
+  max-width: 95vw;
+  width: min(95vw, 860px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+/* The dialog clips the widget to a single rounded edge. Email sheets slide independently. */
+.message.presentation > article {
+  padding: 0;
+}
+.message.presentation:has(.expandedWidget) {
+  background: transparent;
+  box-shadow:
+    0 24px 72px #071d2740,
+    0 4px 16px #071d271c;
+  overflow: hidden;
+}
+.message.presentation::backdrop {
+  background: #111d2e52;
+  backdrop-filter: blur(6px);
+}
+.presentation:has(.expandedWidget) .closeDialog {
+  border-radius: 50%;
+  padding: 7px;
+  color: #182732;
+  background: #18273210;
+}
+.presentation:has(
+    .expandedWidget.Noir,
+    .expandedWidget :is(.clock, .weather, .fitness, .nightCard)
+  )
+  .closeDialog {
+  color: white;
+  background: #10162366;
+  backdrop-filter: blur(8px);
+}
+.presentation:has(.expandedWidget.Noir) .closeDialog {
+  background: #ffffff16;
+}
+.presentation:has(.expandedWidget) .closeDialog:hover {
+  background: #78988e50;
+}
+.presentation .closeDialog {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  background: #efe9de;
+  color: #332133;
+  padding: 10px;
+}
+.message.presentation button {
+  float: none;
+}
+.expandedWidget {
+  container-type: size;
+  width: 100%;
+  height: min(74dvh, 590px);
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--card);
+  --ink: #29213a;
+  --card: white;
+  --accent: #7149b2;
+  --muted: #594e63;
+  --line: #342a451f;
+  --gain: #14806a;
+}
+.expandedWidget.Noir {
+  --ink: white;
+  --card: #202125;
+  --muted: #cdc8d5;
+  --line: #ffffff33;
+  --accent: coral;
+  --gain: aquamarine;
+}
+.expandedWidget .clock {
+  position: relative;
+}
+.expandedWidget .daily {
+  gap: 16px;
+}
+.expandedWidget header {
+  padding-right: 40px;
+}
+.expandedWidget .mailRow {
+  display: grid;
+}
+.expandedWidget .feedItem {
+  display: grid;
+}
+.library {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+}
+.library > div {
+  padding: 20px;
+  overflow: auto;
+  max-height: 100%;
+}
+.library > div:first-child {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 10px;
+}
+.library .album {
+  width: min(90%, 320px);
+  margin: 20px 0;
+  animation: floatBook 5s ease-in-out infinite;
+}
+@keyframes floatBook {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.library button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border-radius: 12px;
+  text-align: left;
+  padding: 14px;
+}
+.library button[aria-pressed="true"] {
+  background: var(--line);
+}
+.library button span:last-child {
+  white-space: nowrap;
+}
+.library h2 {
+  padding-right: 26px;
+}
+.reply {
+  max-width: 720px;
+  margin: auto;
+  padding: 18px;
+}
+.reply p {
+  max-height: 30dvh;
+  overflow: auto;
+}
+.reply img {
+  display: block;
+  max-width: 100%;
+  max-height: 45vh;
+  object-fit: contain;
+  margin: 12px auto;
+}
+.reply textarea {
+  display: block;
+  font: inherit;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #967d83;
+  min-height: 130px;
+  resize: vertical;
+  padding: 14px;
+  margin: 10px 0;
+}
+.replyActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.replyActions button {
+  background: #352847;
+  color: white;
+}
+.replyActions button:disabled {
+  opacity: 0.45;
+}
+@media (max-width: 740px) {
+  .stage .workspace {
+    padding-inline: 4px;
+  }
+  .topbar .brand svg,
+  .profile svg {
+    display: none;
+  }
+  .topbar .icon,
+  .topbar .find {
+    padding: 6px;
+  }
+  .topbar .agent sup {
+    right: -3px;
+    top: -3px;
+  }
+  .topbar .agent i {
+    bottom: 0;
+    right: 0;
+  }
+  .topbar .profile {
+    padding-inline: 2px;
+  }
+  .library {
+    grid-template-columns: 1fr;
+    grid-template-rows: 45% 55%;
+  }
+  .library .album {
+    width: 85px;
+    margin: 5px 0;
+  }
+  .library > div {
+    padding: 8px;
+  }
+  .library h2 {
+    margin: 4px;
+    font-size: 17px;
+  }
+  .library button {
+    padding: 8px;
+  }
+  .systemSettings details {
+    padding: 8px;
+  }
+  .feedItem {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 355px) {
+  .topbar .brand {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent.wiggle svg,
+  .library .album {
+    animation: none;
+  }
+}
+
+.viewOptions form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.viewOptions form label {
+  width: 100%;
+}
+.viewOptions form input {
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  background: var(--menu-field);
+  color: var(--menu-ink);
+  font: inherit;
+}
+.viewOptions form button {
+  background: var(--menu-field);
+  color: var(--menu-ink);
+  margin-right: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.agent-popup .briefing {
+  background: transparent;
+  color: var(--menu-ink);
+  margin: 0;
+  padding: 6px;
+}
+.agent-popup .briefing small {
+  color: var(--menu-muted);
+}
+
+.viewOptions label select {
+  max-width: 60%;
+  min-width: 0;
+}
+.activityBadge {
+  position: absolute;
+  top: 95%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff5d9;
+  border-radius: 12px;
+  padding: 4px 9px;
+  font-size: 11px;
+  box-shadow: 0 3px 8px #41192322;
+}
+
+.configuration .settingsCards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+}
+.mailRow[data-unread="true"] .stamp {
+  position: relative;
+}
+.mailRow[data-unread="true"] .stamp::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3974ed;
+  box-shadow: 0 0 0 2px var(--card);
+}
+.reply .mailBody {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.reply .mailSummary {
+  padding: 12px 16px;
+  border-left: 3px solid #98634c;
+  background: #98634c12;
+}
+.dataSource {
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.dataSource a {
+  color: inherit;
+}
+.feedEmpty {
+  padding: 24px;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  justify-content: flex-start;
+}

@@ -1,0 +1,153 @@
+section.fitness {
+  background: #102e39;
+  color: #f3ffff;
+  --muted: #b7d4d8;
+  --leaf: #bcff78;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  overflow: auto;
+  padding: clamp(16px, 4.5cqw, 26px);
+  gap: clamp(8px, 2.5cqh, 16px);
+  scrollbar-width: thin;
+}
+.face .fitness {
+  padding-bottom: 38px;
+}
+.fitness > * {
+  flex: none;
+}
+.fitness header svg,
+.fitStats svg {
+  color: var(--leaf);
+}
+.fitScene {
+  border-radius: 17px;
+  overflow: hidden;
+  position: relative;
+  min-height: 128px;
+  height: clamp(128px, 32cqh, 190px);
+  flex: 1 0 auto;
+}
+.fitArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fitMin {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: 0 5% 4%;
+  background: linear-gradient(90deg, #092c379e, transparent 68%);
+  font-size: clamp(12px, 3cqw, 16px);
+  font-weight: 700;
+}
+.fitMin strong {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: clamp(34px, 11cqw, 60px);
+  letter-spacing: -0.05em;
+  line-height: 1.18;
+}
+.fitMin strong small {
+  font-size: clamp(15px, 4cqw, 22px);
+  color: #d4f0ee;
+}
+.fitMin span:last-child {
+  color: var(--leaf);
+}
+.fitStats,
+.fitBars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.fitStats > div + div {
+  padding-left: 9%;
+  border-left: 1px solid #ffffff26;
+}
+.fitStats b {
+  font-size: clamp(18px, 5cqw, 29px);
+  letter-spacing: -0.035em;
+}
+.fitStats small,
+.fitStats span,
+.fitWeek,
+.fitLatest {
+  font-size: clamp(11px, 2.7cqw, 14px);
+  color: var(--muted);
+}
+.fitWeek > div:first-child,
+.fitLatest {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fitWeek > div:first-child {
+  margin-bottom: 8px;
+  font-weight: 750;
+  color: white;
+}
+.fitWeek span,
+.fitLatest b {
+  color: var(--leaf);
+}
+.fitBars {
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.fitBars > div > div {
+  background: #ffffff12;
+  height: clamp(25px, 9cqh, 62px);
+  display: flex;
+  align-items: end;
+  border-radius: 6px;
+  overflow: hidden;
+  border-bottom: 2px solid #85bfbd66;
+  margin-bottom: 4px;
+}
+.fitBars i {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(#a0edda, #49bdb1);
+}
+.fitBars > div:last-child i {
+  background: var(--leaf);
+}
+.fitBars > div:last-child {
+  color: var(--leaf);
+}
+.fitLatest {
+  padding-top: 9px;
+  border-top: 1px solid #ffffff26;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.expandedWidget .fitness {
+  display: block;
+}
+.expandedWidget .fitness > * + * {
+  margin-top: 16px;
+}
+.fitness .mealForm button,
+.fitness .logTools button {
+  color: #fff;
+}
+@container (width<365px) {
+  .fitStats svg {
+    display: none;
+  }
+  .fitStats > div + div {
+    padding-left: 6%;
+  }
+  .fitStats small {
+    font-size: 11px;
+  }
+}

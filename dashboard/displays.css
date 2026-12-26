@@ -1,0 +1,350 @@
+.drawer.left,
+.drawer.right {
+  background: var(--drawer-bg);
+}
+.drawer.right {
+  border-left: 1px solid var(--menu-line);
+}
+.drawer.left {
+  border-right: 1px solid var(--menu-line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 12px;
+}
+.left button {
+  font-size: 14px;
+  padding: 9px 10px;
+  border-radius: 0;
+  flex-shrink: 0;
+  text-align: left;
+}
+.left button:hover,
+.treeRow:hover,
+.treeRow:focus-within {
+  background: var(--menu-hover);
+}
+
+.treeRow[data-active="true"],
+.configure[aria-pressed="true"] {
+  color: var(--menu-accent);
+  box-shadow: inset 3px 0 var(--menu-accent);
+  background: var(--menu-panel);
+}
+.treeTitle,
+.treeRow,
+.nameForm div,
+.settingsCards h2,
+.pager,
+.notes,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.treeTitle {
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 800;
+  padding-left: 9px;
+  overflow-wrap: anywhere;
+}
+.category .treeTitle {
+  font-size: 13px;
+  color: var(--menu-muted);
+}
+.left .displayName {
+  width: 100%;
+  font-weight: 800;
+  font-size: 15px;
+}
+.displayName[aria-expanded="false"] svg:last-child {
+  transform: rotate(-90deg);
+}
+.displayName svg:last-child {
+  margin-left: auto;
+}
+.left svg,
+.settingsCards svg {
+  flex-shrink: 0;
+}
+.treeRow {
+  margin-left: 10px;
+  border-radius: 0;
+  gap: 0;
+}
+.treeRow .boardLink {
+  flex: 1;
+  min-width: 0;
+}
+.treeRow span,
+.displayName span {
+  overflow-wrap: anywhere;
+}
+.left .newBoard {
+  margin: 2px 0 8px 10px;
+  color: var(--menu-accent);
+  font-size: 13px;
+}
+.options,
+.nameForm {
+  margin: 4px 0 6px 10px;
+  background: var(--menu-panel);
+  border-radius: 0;
+  padding: 6px;
+}
+.options button {
+  width: 100%;
+}
+.treeRow button:hover {
+  background: transparent;
+}
+.left .reorder {
+  padding: 10px 6px;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0.65;
+}
+.treeRow[data-moving="true"] {
+  position: relative;
+  z-index: 1;
+  background: var(--menu-panel);
+  box-shadow: 0 4px 14px #1e294833;
+}
+.treeRow[data-moving="true"] .reorder {
+  cursor: grabbing;
+}
+.treeRow[data-drop="before"] {
+  box-shadow: inset 0 3px var(--menu-accent);
+}
+.treeRow[data-drop="after"] {
+  box-shadow: inset 0 -3px var(--menu-accent);
+}
+.left .boardLink {
+  padding-inline: 6px;
+}
+.nameForm input[name="name"] {
+  width: 100%;
+  font: inherit;
+  padding: 8px;
+  border: 1px solid var(--menu-line);
+  border-radius: 10px;
+}
+.nameForm label {
+  font-size: 12px;
+  display: block;
+  margin: 10px 0;
+}
+.left .configure {
+  margin-top: auto;
+  border-top: 1px solid var(--menu-line);
+}
+.pager {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 156px);
+  padding: 5px;
+  border-radius: 30px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 16px #241b351a;
+  z-index: 998;
+}
+.pager > button {
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 23%, transparent);
+}
+.pager > button:hover {
+  background: var(--line);
+}
+@media (min-width: 741px) {
+  .pager + footer {
+    text-align: right;
+    margin-right: 90px;
+  }
+}
+.dots {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.dots button {
+  padding: 12px 7px;
+  flex-shrink: 0;
+}
+.pager i {
+  width: 8px;
+  height: 8px;
+  border-radius: 20px;
+  background: var(--muted);
+  opacity: 0.45;
+}
+.pager [aria-current] i {
+  width: 20px;
+  opacity: 1;
+  background: var(--accent);
+}
+.boardNav h1 {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.settingsCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.configuration {
+  padding: 0 10px;
+}
+.configuration nav {
+  margin: 0;
+}
+.settingsCards > div,
+.notes {
+  background: var(--card);
+  border-radius: 26px;
+  padding: 26px;
+  box-shadow: 0 2px 12px #38261209;
+}
+.settingsCards > div,
+.settingsCards label:not(.toggle) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.settingsCards h2 {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  font-size: 21px;
+  gap: 12px;
+}
+.settingsCards select,
+.notes textarea {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+}
+.settingsCards select {
+  margin-bottom: 8px;
+}
+.settingsCards button,
+.configuration nav button {
+  background: var(--ink);
+  color: var(--card);
+  align-self: flex-start;
+}
+.configuration nav button {
+  align-self: center;
+}
+.notes {
+  margin: 0 10px 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.notes textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.notes small {
+  margin-left: auto;
+}
+@media (max-width: 740px) {
+  .settingsCards {
+    grid-template-columns: 1fr;
+  }
+  nav.boardNav,
+  .configuration nav {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .boardNav h1 {
+    max-width: 100%;
+    margin: 0;
+    font-size: 19px;
+  }
+  .configuration nav button {
+    padding: 8px 10px;
+  }
+}
+
+.appearance {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 10px 20px;
+}
+.appearance h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.appearance .themes {
+  position: static;
+  transform: none;
+  flex-wrap: wrap;
+  border-radius: 22px;
+}
+.appearance small,
+.schedule {
+  flex-basis: 100%;
+}
+.schedule,
+.schedule label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.schedule input {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font: inherit;
+  padding: 8px;
+  border-radius: 8px;
+}
+.Noir .schedule {
+  color-scheme: dark;
+}
+.left .deletePage {
+  color: #ffced4;
+}
+.left .deletePage:hover:not(:disabled) {
+  color: white;
+  background: #a23450;
+}
+.left .options button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  background: transparent;
+}
+.left .options small,
+.confirmPage strong {
+  display: block;
+  margin: 6px 10px;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.left .options small {
+  color: var(--menu-muted);
+  font-size: 12px;
+}
+.confirmPage {
+  border-top: 1px solid var(--menu-line);
+  padding-top: 6px;
+  font-size: 14px;
+}

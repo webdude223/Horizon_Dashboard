@@ -1,0 +1,144 @@
+.controls details {
+  padding: 18px 22px;
+}
+.controls summary span,
+.timePair,
+.scheduleActions,
+.sessionRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.controls summary svg {
+  width: 20px;
+  color: var(--accent);
+}
+.controls p,
+.glossary dd {
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 85ch;
+  color: var(--muted);
+}
+.controls form {
+  margin: 8px 0 14px;
+}
+.controls input[type="number"] {
+  width: 88px;
+}
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.controls small {
+  display: block;
+  margin: 7px 0;
+}
+.scheduleTable {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.scheduleTable > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(108px, 1fr) minmax(86px, 3fr) 38px;
+  gap: 10px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.scheduleTable > div:first-child {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+.scheduleTable > div + div,
+.sessionRow {
+  border-top: 1px solid var(--line);
+}
+.scheduleTable :is(input, select) {
+  min-width: 0;
+  width: 100%;
+}
+.scheduleActions,
+.sessionRow {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sessionRow {
+  justify-content: space-between;
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+.controls :is(select, input) {
+  min-width: 0;
+}
+.glossary dt {
+  font-weight: 800;
+}
+.glossary dd {
+  margin: 4px 0 18px;
+}
+.glossary textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  min-height: 140px;
+  margin: 8px 0;
+  padding: 14px;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+}
+.signedOut {
+  padding: 12vh max(5%, calc((100% - 650px) / 2));
+}
+@container (width<540px) {
+  .controls details {
+    padding: 12px 9px;
+  }
+  .scheduleTable > div {
+    padding: 6px 4px;
+    gap: 3px;
+  }
+  .scheduleTable :is(input, select) {
+    padding-inline: 2px;
+  }
+}
+.refreshGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.refreshInterval {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--card));
+}
+.refreshInterval strong {
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.refreshInterval strong:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #18986f;
+}
+.refreshInterval + .refreshInterval strong:before {
+  background: #d7a327;
+}
+.refreshInterval > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.refreshInterval select {
+  flex: 1;
+}

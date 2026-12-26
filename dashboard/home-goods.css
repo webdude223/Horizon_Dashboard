@@ -1,0 +1,219 @@
+section.goods {
+  --supplyInk: #173e38;
+  --supplySub: #506b64;
+  --supplyPanel: #fffefa;
+  --supplyTint: #d9eee6;
+  --supplyHot: #a53522;
+  background: linear-gradient(152deg, #e4f5ed, var(--supplyPanel) 38%);
+  color: var(--supplyInk);
+  --muted: var(--supplySub);
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: stretch;
+  padding: clamp(14px, 4cqw, 22px);
+  gap: 9px;
+  overflow: auto;
+}
+.Noir section.goods {
+  --supplyInk: #ebfff7;
+  --supplySub: #bed7d0;
+  --supplyPanel: #192c2c;
+  --supplyTint: #294945;
+  --supplyHot: #ffab94;
+  background: linear-gradient(150deg, #243d39, var(--supplyPanel));
+}
+.face section.goods {
+  padding-bottom: 36px;
+}
+.goods header {
+  flex: none;
+}
+.goods header > svg {
+  color: var(--supplyInk);
+}
+.supplySummary,
+.stockLine,
+.goodsActions,
+.goodsActions a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.supplySummary {
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--supplySub);
+}
+.supplySummary b {
+  border-radius: 20px;
+  background: var(--supplyTint);
+  padding: 5px 10px;
+  color: var(--supplyInk);
+}
+.supplyList {
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: 1;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+}
+.stockEntry {
+  border-bottom: 1px solid color-mix(in srgb, var(--supplyInk) 11%, transparent);
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.stockEntry:last-child {
+  border: none;
+}
+.stockLine {
+  width: 100%;
+  padding: 5px 0;
+  text-align: left;
+  font-size: clamp(13px, 3.3cqw, 16px);
+  line-height: 1.22;
+  border-radius: 8px;
+}
+.stockLine small {
+  margin-top: 2px;
+  font-size: clamp(11px, 2.55cqw, 13px);
+}
+.stockCost {
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.stockCost small {
+  justify-content: end;
+}
+.stockName {
+  min-width: 0;
+}
+.stockName strong {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stockName .needsStock {
+  color: var(--supplyHot);
+  font-weight: 800;
+}
+.supplyRing {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--stockColor) var(--supply),
+    color-mix(in srgb, var(--stockColor) 18%, transparent) 0
+  );
+}
+.supplyRing:before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--supplyPanel);
+  border-radius: 50%;
+}
+.supplyRing svg {
+  z-index: 1;
+}
+.goodsFull .stockEntry {
+  flex-grow: 0;
+}
+.goodsFull .stockLine {
+  padding: 10px 8px;
+}
+.goodsFull .stockLine:hover,
+.stockEntry.open {
+  background: var(--supplyTint);
+}
+.goodsFull .stockName strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.stockEntry.open .stockLine > svg {
+  transform: rotate(180deg);
+}
+.goodsActions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.goodsActions button,
+.goodsActions a {
+  background: var(--supplyTint);
+  color: inherit;
+  font-size: 13px;
+  padding: 9px 13px;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.goodsActions button[aria-pressed="true"],
+.goodsActions button:hover,
+.goodsActions button:first-child:not([aria-pressed]),
+.goodsActions button:has(.lucide-plus) {
+  background: var(--supplyInk);
+  color: var(--supplyPanel);
+}
+.goodsActions svg {
+  height: 16px;
+  width: 16px;
+}
+.goodsActions button:has(.lucide-plus) {
+  margin-left: auto;
+}
+.stockDetails {
+  padding: 0 14px 12px;
+  font-size: 14px;
+}
+.stockDetails .goodsActions button {
+  background: var(--supplyPanel);
+}
+.supplyForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 14px;
+  overflow: auto;
+  padding: 6px;
+  font-size: 14px;
+}
+.supplyForm input:not([type="checkbox"]) {
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--supplySub);
+  background: var(--supplyPanel);
+}
+.wideField {
+  grid-column: 1/-1;
+}
+.goods [role="alert"] {
+  color: var(--supplyHot);
+}
+@container (width<345px) {
+  .stockLine {
+    gap: 6px;
+  }
+  .stockLine small {
+    font-size: 10px;
+  }
+  .supplyRing {
+    width: 31px;
+    height: 31px;
+  }
+  .supplySummary {
+    font-size: 11px;
+  }
+}

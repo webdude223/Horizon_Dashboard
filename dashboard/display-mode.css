@@ -1,0 +1,109 @@
+.screenSettings,
+.screenChoice,
+.scaleButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.screenSettings {
+  flex-basis: 100%;
+  padding-block: 6px 18px;
+  border-bottom: 1px solid var(--line);
+  column-gap: 36px;
+}
+.screenChoice strong {
+  overflow-wrap: anywhere;
+}
+.screenSettings .themes button {
+  padding-inline: clamp(10px, 2vw, 18px);
+}
+.scaleButtons {
+  padding: 4px;
+  background: var(--line);
+  border-radius: 22px;
+  gap: 4px;
+}
+.scaleButtons button {
+  padding: 10px;
+}
+.scaleButtons button:not(:last-child) {
+  background: var(--card);
+}
+.scaleButtons button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--card);
+}
+.scaleButtons button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.scaleButtons output {
+  text-align: center;
+  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leave the grid's drag coordinates and the settings controls unscaled. */
+.grid-stack-item-content .face {
+  container-type: size;
+  zoom: var(--display-scale, 1);
+}
+.boardNav,
+.workspace .notes {
+  zoom: var(--display-scale, 1);
+}
+.message.presentation:not(:has(.reply)) {
+  zoom: var(--display-scale, 1);
+  max-width: calc(95vw / var(--display-scale, 1));
+  max-height: calc(90dvh / var(--display-scale, 1));
+}
+.message.presentation .expandedWidget {
+  height: min(calc(74dvh / var(--display-scale, 1)), 590px);
+}
+
+html[data-screen="tv"] main[data-view="dashboard"] .topbar :is(.find, .profile),
+html[data-screen="tv"] .grid-stack-item > .expandWidget,
+html[data-screen="tv"] .face .feed .sort {
+  display: none;
+}
+html[data-screen="tv"] .face .daily {
+  padding-bottom: clamp(14px, 4cqw, 24px);
+}
+html[data-screen="tv"] .face :is(.mailRow, .feedItem, .task) {
+  font-size: 16px;
+}
+html[data-screen="tv"] .face .mailRow {
+  padding-block: 9px;
+}
+html[data-screen="tv"] .face .mailRow span {
+  color: inherit;
+}
+
+@media (max-width: 480px) {
+  .screenSettings .themes {
+    width: 100%;
+  }
+  .screenSettings .themes button {
+    flex: auto;
+    flex-direction: column;
+    padding: 8px;
+    gap: 4px;
+    border-radius: 18px;
+  }
+}
+.columns button span {
+  display: flex;
+  width: 23px;
+  height: 16px;
+  gap: 2px;
+}
+.columns button i {
+  background: currentColor;
+  flex: 1;
+  border-radius: 1px;
+}
+aside .undoWidget {
+  background: var(--ink);
+  color: var(--card);
+}
